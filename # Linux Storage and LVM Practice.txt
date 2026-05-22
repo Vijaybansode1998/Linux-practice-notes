@@ -1,0 +1,188 @@
+# Linux Storage and LVM Practice
+
+## 1. lsblk
+Used to view available hard disks and partitions.
+
+```bash
+lsblk
+```
+
+---
+
+## 2. gdisk /dev/sdb
+Used to create or manage partitions on a disk.
+
+```bash
+gdisk /dev/sdb
+```
+
+Example disks:
+- /dev/sda
+- /dev/sdb
+- /dev/sdc
+
+---
+
+## 3. mklabel gpt
+Used to create a GPT partition table on the disk.
+
+```bash
+mklabel gpt
+```
+
+---
+
+## 4. mkfs.xfs
+Used to format partitions with the XFS filesystem.
+
+```bash
+mkfs.xfs /dev/sdb1
+```
+
+Example:
+```bash
+mkfs.xfs /dev/sdb1
+mkfs.xfs /dev/sdb2
+```
+
+---
+
+## 5. cd /mnt
+Move into the mount directory.
+
+```bash
+cd /mnt
+```
+
+---
+
+## 6. cd ..
+Go back to the previous directory.
+
+```bash
+cd ..
+```
+
+---
+
+## 7. cd
+Return to the home directory.
+
+```bash
+cd
+```
+
+---
+
+## 8. mkdir
+Create a new directory.
+
+```bash
+mkdir test1
+```
+
+---
+
+## 9. mount
+Mount a partition to a directory.
+
+```bash
+mount /dev/sdb5 /mnt/test5
+```
+
+---
+
+## 10. pwd
+Display current working directory.
+
+```bash
+pwd
+```
+
+---
+
+## 11. touch
+Create a new empty file.
+
+```bash
+touch file1.txt
+```
+
+---
+
+## 12. umount
+Unmount a mounted partition.
+
+```bash
+umount /dev/sdb1
+```
+
+---
+
+# LVM Practice
+
+## 13. pvcreate
+Create Physical Volumes for LVM.
+
+```bash
+pvcreate /dev/sdb /dev/sdc /dev/sdd /dev/sde
+```
+
+---
+
+## 14. vgcreate
+Create a Volume Group.
+
+```bash
+vgcreate test /dev/sdb /dev/sdc /dev/sde
+```
+
+---
+
+## 15. vgdisplay
+Display Volume Group information.
+
+```bash
+vgdisplay
+```
+
+---
+
+## 16. lvcreate
+Create a Logical Volume.
+
+```bash
+lvcreate -n linux -L 200M test
+```
+
+Options:
+- `-n` → Logical volume name
+- `-L` → Size
+- `test` → Volume group name
+
+---
+
+## 17. lvextend
+Increase Logical Volume size.
+
+```bash
+lvextend -L +200M /dev/test/linux
+```
+
+---
+
+## 18. lvdisplay
+Display Logical Volume details.
+
+```bash
+lvdisplay
+```
+
+---
+
+## 19. lvreduce
+Reduce Logical Volume size.
+
+```bash
+lvreduce -L -150M /dev/test/linux
+```
